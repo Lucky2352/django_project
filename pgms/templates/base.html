@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}PG Management System{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+{% if user.is_authenticated %}
+<div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-indigo-700 text-white p-6">
+        <h1 class="text-2xl font-bold mb-8">PGMS</h1>
+
+        <!-- OWNER MENU -->
+        {% if user.is_staff %}
+        <nav class="space-y-2">
+            <a href="/"
+               class="block px-4 py-2 rounded hover:bg-indigo-600 transition">
+                Dashboard
+            </a>
+
+            <a href="/tenants/add/"
+               class="block px-4 py-2 rounded hover:bg-indigo-600 transition">
+                Add Tenant
+            </a>
+
+            <a href="/pg/rooms/"
+               class="block px-4 py-2 rounded hover:bg-indigo-600 transition">
+                Rooms
+            </a>
+
+            <a href="/billing/"
+               class="block px-4 py-2 rounded hover:bg-indigo-600 transition">
+                Rent
+            </a>
+        </nav>
+
+        <!-- TENANT MENU -->
+        {% else %}
+        <nav class="space-y-2">
+            <a href="/tenants/dashboard/"
+               class="block px-4 py-2 rounded hover:bg-indigo-600 transition">
+                My Dashboard
+            </a>
+
+            <a href="/tenants/rent/"
+               class="block px-4 py-2 rounded hover:bg-indigo-600 transition">
+                My Rent
+            </a>
+        </nav>
+        {% endif %}
+
+        <!-- LOGOUT -->
+        <div class="mt-10">
+            <a href="/accounts/logout/"
+               class="block px-4 py-2 text-center bg-red-500 rounded hover:bg-red-600 transition">
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-8">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+{% else %}
+
+<!-- NOT LOGGED IN -->
+<div class="min-h-screen flex items-center justify-center bg-indigo-50">
+    <div class="bg-white p-8 rounded shadow-lg w-96 text-center">
+        <h2 class="text-2xl font-bold mb-4">PG Management System</h2>
+        <p class="text-gray-600 mb-6">Please login to continue</p>
+
+        <a href="/accounts/login/"
+           class="inline-block w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition">
+            Login
+        </a>
+    </div>
+</div>
+
+{% endif %}
+
+</body>
+</html>

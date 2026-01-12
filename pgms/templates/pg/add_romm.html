@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Add Room{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-6">Add Room</h2>
+
+<form method="post" class="bg-white p-6 rounded shadow max-w-lg">
+    {% csrf_token %}
+
+    <div class="mb-4">
+        <label class="block font-medium">Room Number</label>
+        {{ form.room_number }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">Floor</label>
+        {{ form.floor }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">Total Beds</label>
+        {{ form.total_beds }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">Rent per Bed</label>
+        {{ form.rent_per_bed }}
+    </div>
+
+    <button class="bg-indigo-600 text-white px-4 py-2 rounded">
+        Save Room
+    </button>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Owner Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Owner Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-lg font-semibold">Total Tenants</h2>
+        <p class="text-3xl mt-2">{{ tenants_count }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-lg font-semibold">Occupied Beds</h2>
+        <p class="text-3xl mt-2">{{ occupied_beds }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-lg font-semibold">Pending Rent</h2>
+        <p class="text-3xl mt-2">₹ {{ pending_rent }}</p>
+    </div>
+
+</div>
+{% endblock %}

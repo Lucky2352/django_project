@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-6">Add Student</h2>
+
+<form method="post" enctype="multipart/form-data"
+      class="bg-white p-6 rounded shadow max-w-xl">
+
+    {% csrf_token %}
+
+    <div class="mb-4">
+        <label class="block font-medium">Name</label>
+        {{ form.name }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">Phone</label>
+        {{ form.phone }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">Email</label>
+        {{ form.email }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">College</label>
+        {{ form.college }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">ID Proof</label>
+        {{ form.id_proof }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block font-medium">Assign Bed</label>
+        {{ form.bed }}
+    </div>
+
+    <button type="submit"
+            class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+        Save Student
+    </button>
+</form>
+{% endblock %}

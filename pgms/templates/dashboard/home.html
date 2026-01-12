@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+
+    <div class="bg-white p-5 rounded shadow">
+        <p class="text-gray-500">Total Rooms</p>
+        <p class="text-3xl font-bold">{{ total_rooms }}</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <p class="text-gray-500">Total Beds</p>
+        <p class="text-3xl font-bold">{{ total_beds }}</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <p class="text-gray-500">Occupied Beds</p>
+        <p class="text-3xl font-bold text-green-600">{{ occupied_beds }}</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <p class="text-gray-500">Vacant Beds</p>
+        <p class="text-3xl font-bold text-red-600">{{ vacant_beds }}</p>
+    </div>
+
+    <div class="bg-white p-5 rounded shadow">
+        <p class="text-gray-500">Active Students</p>
+        <p class="text-3xl font-bold text-indigo-600">{{ total_students }}</p>
+    </div>
+
+</div>
+
+{% endblock %}
